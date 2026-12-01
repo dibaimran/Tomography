@@ -240,7 +240,7 @@ data = randomized_measurements(states[end], b, nqubits, 1000) # Measure the fina
 snapshots = inverse_channel(data.bases, data.outcomes, b) # Build local reverse-channel factors for every shot.
 
 prediction = LinearPrediction(measure_observables1, snapshots, 5) # Use 5 groups for the linear prediction.
-exact = real(expect(measure_observables[1], states[end]))
+exact = real(expect(measure_observables1[1], states[end]))
 println("Measurement bases: ", data.bases[1, :])
 println("Shadow estimate: ", prediction)
 println("Exact expectation: ", exact)
